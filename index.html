@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elder Scrolls: Betrayal of the Second Era — Spillintro</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8cc7a;
+    --gold-dim: #8a6f2e;
+    --ink: #1a1208;
+    --parchment: #f0e6c8;
+    --parchment-dark: #d9ca9e;
+    --parchment-mid: #e5d8b0;
+    --red-accent: #8b2020;
+    --text-dark: #2a1f0a;
+    --scroll-brown: #3d2b0e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: #0e0c08;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, #1a1005 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 90%, #120d04 0%, transparent 60%);
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--parchment);
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .scroll-container {
+    max-width: 820px;
+    margin: 0 auto;
+    background-color: var(--parchment);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.07'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #e8d9b0 0%, #f0e6c8 15%, #ede3c0 85%, #e0d4a8 100%);
+    color: var(--text-dark);
+    border-radius: 2px;
+    box-shadow:
+      0 0 0 1px var(--gold-dim),
+      0 0 0 4px #0e0c08,
+      0 0 0 5px var(--gold-dim),
+      0 20px 80px rgba(0,0,0,0.9),
+      inset 0 0 60px rgba(180,140,60,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-top, .scroll-bottom {
+    height: 28px;
+    background: linear-gradient(180deg, #5c3d10 0%, #3d2408 50%, #5c3d10 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .scroll-bottom { transform: scaleY(-1); }
+  .scroll-knob {
+    width: 32px; height: 32px;
+    background: radial-gradient(circle at 35% 35%, #c9a84c, #7a5a1a);
+    border-radius: 50%;
+    border: 2px solid #3d2408;
+    flex-shrink: 0;
+  }
+  .scroll-rod {
+    flex: 1;
+    height: 6px;
+    background: linear-gradient(180deg, #8a6020, #5c3d10, #8a6020);
+    border-radius: 3px;
+    max-width: 600px;
+  }
+
+  .inner {
+    padding: 40px 52px 48px;
+    position: relative;
+  }
+
+  /* Decorative corner lines */
+  .inner::before, .inner::after {
+    content: '';
+    position: absolute;
+    width: 60px; height: 60px;
+    border-color: var(--gold-dim);
+    border-style: solid;
+    opacity: 0.5;
+  }
+  .inner::before {
+    top: 24px; left: 28px;
+    border-width: 2px 0 0 2px;
+  }
+  .inner::after {
+    bottom: 32px; right: 28px;
+    border-width: 0 2px 2px 0;
+  }
+
+  .divider {
+    text-align: center;
+    margin: 28px 0 22px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  }
+  .divider-gem {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    box-shadow: 0 0 6px rgba(201,168,76,0.4);
+  }
+
+  .header {
+    text-align: center;
+    padding: 8px 0 4px;
+  }
+
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--scroll-brown);
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--gold-dim);
+    letter-spacing: 0.15em;
+    font-weight: 400;
+  }
+
+  .intro-text {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: #3a2a0e;
+    font-style: italic;
+    text-align: center;
+    max-width: 580px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--scroll-brown);
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  h2::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold-dim), transparent);
+    opacity: 0.5;
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #3a2a0e;
+    margin-bottom: 10px;
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.05));
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .highlight-box p { margin: 0; font-size: 1.02rem; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .card {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+    border: 1px solid rgba(138,111,46,0.3);
+    border-radius: 3px;
+    padding: 14px 16px;
+  }
+  .card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--scroll-brown);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+    color: #3a2a0e;
+  }
+
+  .steps {
+    counter-reset: step-counter;
+    list-style: none;
+    margin: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .steps li {
+    counter-increment: step-counter;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .steps li::before {
+    content: counter(step-counter);
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--parchment);
+    background: var(--scroll-brown);
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 2px var(--gold-dim);
+  }
+  .steps li .step-content {
+    padding-top: 4px;
+  }
+  .steps li .step-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--scroll-brown);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .steps li p {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .tip-box {
+    background: linear-gradient(135deg, rgba(139,32,32,0.07), rgba(139,32,32,0.03));
+    border: 1px solid rgba(139,32,32,0.25);
+    border-radius: 3px;
+    padding: 14px 18px;
+    margin: 16px 0;
+  }
+  .tip-box .tip-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--red-accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .tip-box p { font-size: 0.98rem; margin: 0; }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .badge {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--scroll-brown);
+    background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.08));
+    border: 1px solid rgba(138,111,46,0.4);
+    padding: 4px 12px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 6px;
+  }
+  .footer p {
+    font-size: 0.82rem;
+    color: var(--gold-dim);
+    font-style: italic;
+    margin: 0;
+    letter-spacing: 0.05em;
+  }
+
+  .section { margin-bottom: 6px; }
+
+  @media (max-width: 560px) {
+    .inner { padding: 28px 24px 36px; }
+    h1 { font-size: 1.6rem; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="scroll-container">
+  <div class="scroll-top">
+    <div class="scroll-knob"></div>
+    <div class="scroll-rod"></div>
+    <div class="scroll-knob"></div>
+  </div>
+
+  <div class="inner">
+    <div class="header">
+      <div class="eyebrow">Spillintro for eventyrere</div>
+      <h1>The Elder Scrolls</h1>
+      <div class="subtitle">Betrayal of the Second Era</div>
+    </div>
+
+    <div class="divider"><div class="divider-gem"></div></div>
+
+    <div class="section">
+      <p class="intro-text">Et kooperativt eventyrspeill for 1–4 spillere. Dere spiller en gruppe agenter i Tamriel — og deler skjebne, seire og nederlag.</p>
+    </div>
+
+    <div class="divider"><div class="divider-gem"></div></div>
+
+    <!-- OVERVIEW -->
+    <div class="section">
+      <h2><span class="icon">📜</span> Hva er dette spillet?</h2>
+      <p>Dere er alle på samme lag og prøver å avsløre et mørkt svik midt i Tamriels politiske kaos. Spillet foregår som en <strong>kampanje over 3 spillsessions</strong>, der karakterene deres utvikler seg mellom hver session. Siste session er en intens sluttboss-kamp.</p>
+
+      <div class="highlight-box">
+        <p>🎯 <strong>Mål:</strong> Fullfør oppdragene gjennom tre sessions og beseiret den skyggefulle trusselen mot Tamriel i den avgjørende sluttsesjonen.</p>
+      </div>
+    </div>
+
+    <div class="divider"><div class="divider-gem"></div></div>
+
+    <!-- CHARACTER CREATION -->
+    <div class="section">
+      <h2><span class="icon">⚔️</span> Karakterskaping</h2>
+      <p>Hver spiller bygger en unik eventyrer ved å kombinere tre valg — akkurat som i videospillene:</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">🧝 Rase</div>
+          <p>~10 raser å velge mellom (Nord, Alfmer, Khajiit, Argonianer m.fl.). Gir grunnleggende statistikk og passive egenskaper.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">🗡️ Klasse</div>
+          <p>~15 klasser (Kriger, Sorserer, Tyv, Templarer m.fl.). Bestemmer hvilke ferdigheter og kampstil dere satser på.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">✨ Ferdigheter</div>
+          <p>Velg spesifikke ferdighetslinjer som definerer hvordan dere spiller: bueskytter, trolldomskunstner, snikende assassin…</p>
+        </div>
+        <div class="card">
+          <div class="card-title">🏛️ Laug</div>
+          <p>Partiet velger ett laug sammen. Dette bestemmer hvilke oppdrag dere tar og gir ulike fordeler gjennom kampanjen.</p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-title">💡 Tips</div>
+        <p>Kombiner karakterene strategisk — ha gjerne en som tanker og en som healer/støtter. Spillet belønner komplementære roller.</p>
+      </div>
+    </div>
+
+    <div class="divider"><div class="divider-gem"></div></div>
+
+    <!-- STATS -->
+    <div class="section">
+      <h2><span class="icon">📊</span> Viktige statistikker</h2>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">❤️ Helse</div>
+          <p>Livspoengsne dine. Nulles de ut, er du ute av kampen (men ikke nødvendigvis spillet).</p>
+        </div>
+        <div class="card">
+          <div class="card-title">🟢 Utholdenhet (Stamina)</div>
+          <p>Brukes til fysiske ferdigheter og bestemmer hvor mange rutefelt du kan bevege deg per tur i kamp.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">🔵 Magicka</div>
+          <p>Ressursen for magiske ferdigheter og trylleformler. Mages bruker dette aktivt.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">🎲 Ferdighetsterninger</div>
+          <p>Terningene du ruller for å utføre ferdigheter. Resultater bestemmer hva du kan gjøre — ikke bare treff/bom.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"><div class="divider-gem"></div></div>
+
+    <!-- DAILY STRUCTURE -->
+    <div class="section">
+      <h2><span class="icon">🌅</span> Slik ser én spilldag ut</h2>
+      <p>Kampanjen er delt inn i <strong>dager</strong>. Hver dag har fem faser:</p>
+
+      <ol class="steps">
+        <li>
+          <div class="step-content">
+            <div class="step-label">Ny dag</div>
+            <p>Tilbakestill ressurser. Finn ut hvilke betingelser som gjelder i provinsen i dag (vær, uro, etc.).</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <div class="step-label">Overland — reise</div>
+            <p>Partiet velger <em>ett</em> sted å reise til på provinskaret. Vanligvis 3 ruter unna, men terrenget og provinsen kan påvirke dette.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <div class="step-label">Møte — det skjer noe</div>
+            <p>Tre typer møter (se under). Dere trekker ett kort og reagerer på det.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <div class="step-label">Belønning</div>
+            <p>Del ut XP og eventuelle gjenstander dere tjente. Bruk XP til å lære nye ferdigheter og oppgradere karakteren.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <div class="step-label">Slutt på dagen</div>
+            <p>Rydde opp, tilbakestille visse effekter, gjøre klar til neste dag.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="divider"><div class="divider-gem"></div></div>
+
+    <!-- ENCOUNTER TYPES -->
+    <div class="section">
+      <h2><span class="icon">🗺️</span> De tre møtetypene</h2>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">🕊️ Fredelig møte</div>
+          <p>Dere leser litt tekst og tar et valg. Konsekvenser kan slå inn senere. Gir litt stemning og narrativ — kort og greitt.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">🏘️ By / handelssted</div>
+          <p>Kjøp utstyr, helbre karakterer, ta nye sideoppdrag, oppgrader ferdigheter. En «pause» fra kampene.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">⚔️ Clash — rask kamp</div>
+          <p>Kamp på ett enkelt hex-brett. Dere møter fiender og sloss til én side er beseiret. Vanligste kamptype.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">🏰 Delve — dungeon</div>
+          <p>En dynamisk dungeon som bygges ut rom for rom etter hvert som dere utforsker. Finn skyskår-krystaller og stikk ut. Kan bli lange!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"><div class="divider-gem"></div></div>
+
+    <!-- COMBAT -->
+    <div class="section">
+      <h2><span class="icon">🎲</span> Kamp — slik fungerer det</h2>
+      <p>Kamp er turbasert på et hex-rutenett. Alle eventyrerne tar tur, deretter fiendene — deretter gjentar det seg.</p>
+
+      <ol class="steps">
+        <li>
+          <div class="step-content">
+            <div class="step-label">Start av tur</div>
+            <p>Tilbakestill («recover») ferdighetsterninger fra cooldown-sporet ditt. Jo kortere cooldown, jo raskere får du terningene tilbake.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <div class="step-label">Beveg deg</div>
+            <p>Flytt opp til antall ruter lik din Stamina-verdi. Du kan bevege deg to ganger per tur, men da kan du ikke angripe.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <div class="step-label">Bruk en ferdighet (engage)</div>
+            <p>Velg en ferdighet, plasser ferdighetsterningene dine på cooldown-sporet, og rull. Symbolene på terningene bestemmer hva som skjer.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <div class="step-label">Fiendenes tur</div>
+            <p>Fiender følger faste prioriteringer (angriper nærmeste, svakeste, etc.) — ingen «spilleider» trenger å improvisere. Bare følg chip-instruksene.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="highlight-box">
+        <p>⏱️ <strong>Tretthet-systemet:</strong> Fra runde 6 og utover får alle eventyrerne <em>overfatigue</em>-terninger — disse gir sanne skader hver runde. Dere vil avslutte kamper raskt!</p>
+      </div>
+    </div>
+
+    <div class="divider"><div class="divider-gem"></div></div>
+
+    <!-- XP & LEVELING -->
+    <div class="section">
+      <h2><span class="icon">⭐</span> XP og utvikling</h2>
+      <p>Dere tjener <strong>erfaringspoeng (XP)</strong> ved å fullføre møter og oppdrag. XP brukes etter hvert møte til å:</p>
+
+      <div class="badge-row">
+        <span class="badge">Lære nye ferdigheter</span>
+        <span class="badge">Oppgradere eksisterende ferdigheter</span>
+        <span class="badge">Øke statistikker</span>
+        <span class="badge">Kjøpe ny utrustning</span>
+      </div>
+
+      <p>Karakterene vokser mellom sessions — så dere starter neste spillkveld sterkere enn sist. Den tredje og siste sessionen er en avgjørende sluttboss-kamp der alt dere har bygget opp settes på prøve.</p>
+    </div>
+
+    <div class="divider"><div class="divider-gem"></div></div>
+
+    <!-- TIPS -->
+    <div class="section">
+      <h2><span class="icon">🧠</span> Praktiske tips til spillkvelden</h2>
+
+      <div class="tip-box">
+        <div class="tip-title">🎓 Bruk Dized-appen</div>
+        <p>Spillet har en offisiell interaktiv tutorial via <strong>Dized-appen</strong> (gratis). Den guider dere trinn for trinn gjennom første kamp. Sterkt anbefalt for første session!</p>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-title">📋 Hold referansearkene fremme</div>
+        <p>Spillet har referansekort for fiendenes evner, kamptursekvens og statuseffekter. Ha dem synlig på bordet — dere kommer til å trenge dem.</p>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-title">🕐 Sett av tid</div>
+        <p>Første session tar lengre tid pga. oppsett og læring. Sett av <strong>4–6 timer</strong> til første gang, kanskje 3–4 for påfølgende sessions.</p>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-title">🤝 Snakk sammen!</div>
+        <p>Dette er et fullt kooperativt spill — dere diskuterer åpent strategi, turer og prioriteringer. Ingen hemmeligheter mellom spillerne.</p>
+      </div>
+    </div>
+
+    <div class="divider"><div class="divider-gem"></div></div>
+
+    <div class="footer">
+      <p>✦ Tamriel venter. Lykke til, eventyrere. ✦</p>
+    </div>
+  </div><!-- /inner -->
+
+  <div class="scroll-bottom">
+    <div class="scroll-knob"></div>
+    <div class="scroll-rod"></div>
+    <div class="scroll-knob"></div>
+  </div>
+</div>
+</body>
+</html>
